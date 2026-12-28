@@ -11,13 +11,13 @@ import sys
 import time
 from datetime import datetime
 
-from scholarly import scholarly
-
 MAX_RETRIES = 3
 RETRY_BACKOFF_SEC = 30
 
 
 def fetch_author(scholar_id: str) -> dict:
+    from scholarly import scholarly
+
     last_err: Exception | None = None
     for attempt in range(1, MAX_RETRIES + 1):
         try:
