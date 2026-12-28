@@ -1,38 +1,30 @@
----
-layout: compress
----
-
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}" class="no-js">
-
+<html lang="{{ site.lang | default: 'en' }}" data-theme="light">
 <head>
   {% include head.html %}
   {% include head/custom.html %}
 </head>
-
-<body>
-
-  {% include browser-upgrade.html %}
-  {% include masthead.html %}
-
-  <div id="main" role="main">
-    {% include sidebar.html %}
-
-    <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-      {% if page.title %}
-      <meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{%
-      endif %}
-      <div class="page__inner-wrap">
-        <section class="page__content" itemprop="text">
-          {{ content }}
-        </section>
-      </div>
-    </article>
+<body class="layout-{{ page.layout | default: 'default' }}">
+  <!-- Atmospheric translucent scenic backdrop + seasonal / starlight canvas -->
+  <div class="site-backdrop" aria-hidden="true">
+    <div class="site-backdrop__img site-backdrop__img--light"></div>
+    <div class="site-backdrop__img site-backdrop__img--dark"></div>
+    <div class="site-backdrop__veil"></div>
+    <canvas id="ambient-canvas" class="site-backdrop__canvas"></canvas>
   </div>
 
-  {% include footer.html %}
+  <div class="site-shell">
+    {% include masthead.html %}
+
+    <div class="site-body">
+      {{ content }}
+    </div>
+
+    {% include footer.html %}
+  </div>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite" hidden></div>
+
   {% include scripts.html %}
-
 </body>
-
 </html>

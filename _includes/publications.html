@@ -1,0 +1,74 @@
+{% assign pubs = site.data.publications %}
+{% if pubs and pubs.size > 0 %}
+  <div class="pub-list">
+    {% for pub in pubs %}
+      <article class="pub-card ed-card">
+        <div class="pub-card__top">
+          {% if pub.venue %}
+            <span class="pub-venue">{{ pub.venue }}</span>
+          {% endif %}
+          {% if pub.highlight and pub.highlight != "" %}
+            <span class="pub-highlight">{{ pub.highlight }}</span>
+          {% endif %}
+        </div>
+
+        <h3 class="pub-card__title">{{ pub.title }}</h3>
+
+        {% if pub.authors %}
+          <div class="pub-card__authors">
+            {% for a in pub.authors %}
+              {% if a contains site.author.name %}
+                <strong class="pub-author-self">{{ a }}</strong>
+              {% else %}
+                <span>{{ a }}</span>
+              {% endif %}
+              {% unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if pub.summary and pub.summary != "" %}
+          <p class="pub-card__summary">{{ pub.summary }}</p>
+        {% endif %}
+
+        <div class="pub-card__actions">
+          {% if pub.links.paper and pub.links.paper != "" %}
+            <a class="chip-link" href="{{ pub.links.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+          {% endif %}
+          {% if pub.links.code and pub.links.code != "" %}
+            <a class="chip-link" href="{{ pub.links.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+          {% endif %}
+          {% if pub.links.project and pub.links.project != "" %}
+            <a class="chip-link" href="{{ pub.links.project }}" target="_blank" rel="noopener noreferrer">Project</a>
+          {% endif %}
+          {% if pub.bibtex and pub.bibtex != "" %}
+            <button type="button" class="chip-link is-accent" data-bib-toggle="bib-{{ forloop.index }}">BibTeX</button>
+          {% endif %}
+          {% if pub.scholar_id and pub.scholar_id != "" %}
+            <span class="show_paper_citations pub-citations" data="{{ pub.scholar_id }}"></span>
+          {% endif %}
+        </div>
+
+        {% if pub.bibtex and pub.bibtex != "" %}
+          <div class="pub-bib" id="bib-{{ forloop.index }}" hidden>
+            <div class="pub-bib__bar">
+              <span>BibTeX</span>
+              <button type="button" class="pub-bib__copy" data-copy-text="{{ pub.bibtex | escape }}">Copy</button>
+            </div>
+            <pre><code>{{ pub.bibtex | escape }}</code></pre>
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="pub-reserved ed-card">
+    <span class="pub-reserved__icon" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+        <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+      </svg>
+    </span>
+    <span class="pub-reserved__text">Manuscripts in preparation &mdash; upcoming publications will appear here.</span>
+  </div>
+{% endif %}

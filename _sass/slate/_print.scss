@@ -1,0 +1,38 @@
+// ============================================================================
+// Clean Print / Save-as-PDF Styling
+// ============================================================================
+
+@media print {
+  .site-backdrop,
+  .masthead,
+  .site-footer,
+  .reading-progress,
+  .post-toc,
+  .post-pager,
+  .code-copy-btn,
+  .site-toast {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .ed-card {
+    background: #ffffff !important;
+    border-color: #dddddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .home-grid {
+    padding: 0 !important;
+    gap: 28px !important;
+  }
+
+  .profile-rail {
+    position: static !important;
+  }
+}

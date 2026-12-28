@@ -1,80 +1,47 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
-
 # Site Settings
 title: "Zhidong Zhang"
-description: "Xi'an Jiaotong University"
+description: "Academic homepage of Zhidong Zhang (张智栋) — Undergraduate in Software Engineering at Xi'an Jiaotong University, exploring AI Agents, AI Infra, and AI Safety."
 repository: "Harbour-z/Harbour-z.github.io"
-url: "https://zhidongzhang.top" # 自定义域名
-baseurl: "" # 子路径，使用自定义域名时为空
+url: "https://zhidongzhang.top"
+baseurl: ""
+lang: "en"
+timezone: Asia/Shanghai
+
+# Author Profile
+author:
+  name: "Zhidong Zhang"
+  cn_name: "张智栋"
+  role: "Software Engineering"
+  affiliation: "Xi'an Jiaotong University"
+  department: "School of Software Engineering"
+  avatar: "/images/profile.png"
+  location: "Xi'an, China"
+  email: "zhidongzhang2004@qq.com"
+  github: "Harbour-z"
+  notes_url: "https://zhidongzhang.top/Course_learning/"
+  # Optional academic links (leave blank to hide; fill to auto-display in sidebar)
+  googlescholar: ""
+  orcid: ""
+  dblp: ""
+  linkedin: ""
+  twitter: ""
+  cv: "" # e.g. "/files/CV.pdf"
+
+# Google Scholar citation badge stats (auto-enabled once author.googlescholar is set)
 google_scholar_stats_use_cdn: true
 
-# Footer Quick Links（页脚自定义快捷链接，留空则使用默认）
-footer_links:
-  - title: "About Me"
-    url: "#about-me"
-  - title: "Learning Notes"
-    url: "https://zhidongzhang.top/Course_learning/"
-    external: true
-  - title: "Contact"
-    url: "mailto:zhidongzhang2004@qq.com"
+# Analytics & SEO Verification (optional)
+google_analytics_id:
+google_site_verification:
+bing_site_verification:
+baidu_site_verification:
 
-# google analytics
-google_analytics_id: # get google_analytics_id from https://analytics.google.com/analytics/
-
-# SEO Related
-google_site_verification: # get google_site_verification from https://search.google.com/search-console/about
-bing_site_verification: # get bing_site_verification from https://www.bing.com/webmasters/about
-baidu_site_verification: # get baidu_site_verification from https://ziyuan.baidu.com/login/index?u=/site/index
-
-# Site Author
-author:
-  name: "Zhidong Zhang<br>张智栋"
-  avatar: "images/profile.png"
-  bio: "Undergraduate student major in Software Engineering."
-  location: "Xi'an, China"
-  employer:
-  pubmed:
-  #googlescholar    : "https://scholar.google.com/citations?user=YOUR_GOOGLE_SCHOLAR_ID"
-  email: "zhidongzhang2004@qq.com"
-  researchgate: # e.g., "https://www.researchgate.net/profile/yourprofile"
-  uri:
-  bitbucket:
-  codepen:
-  dribbble:
-  flickr:
-  facebook:
-  foursquare:
-  github: "Harbour-z" # e.g., "github username"
-  google_plus:
-  keybase:
-  instagram:
-  impactstory: # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
-  lastfm:
-  linkedin: # e.g., "linkedin username"
-  dblp: # e.g., "https://dblp.org/pid/xx/xxxx.html"
-  orcid: # e.g., "https://orcid.org/xxxx"
-  pinterest:
-  soundcloud:
-  stackoverflow: # http://stackoverflow.com/users/123456/username
-  steam:
-  tumblr:
-  twitter:
-  vine:
-  weibo:
-  xing:
-  youtube:
-  wikipedia:
-
-# Reading Files
+# Reading & Build Settings
 include:
   - .htaccess
   - _pages
   - files
+
 exclude:
   - docs
   - google_scholar_crawler
@@ -88,81 +55,69 @@ exclude:
   - CHANGELOG
   - Capfile
   - Gemfile
+  - Gemfile.lock
   - Gruntfile.js
   - LICENSE
-  - README
+  - README.md
   - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
   - config
   - gulpfile.js
   - log
   - node_modules
   - package.json
+  - run_server.sh
   - tmp
   - vendor
+
 keep_files:
   - .git
   - .svn
+
 encoding: "utf-8"
 markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 
-# Conversion
+# Markdown & Syntax Highlighting
 markdown: kramdown
 highlighter: rouge
-lsi: false
 excerpt_separator: "\n\n"
-incremental: false
+permalink: /blog/:year/:month/:day/:title/
 
-# Markdown Processing
 kramdown:
   input: GFM
   hard_wrap: false
   auto_ids: true
   footnote_nr: 1
   entity_output: as_char
-  toc_levels: 1..6
+  toc_levels: 2..3
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
 
 # Defaults
 defaults:
-  # _pages
   - scope:
       path: ""
       type: pages
     values:
       layout: default
-      author_profile: true
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      math: true
 
-# Sass/SCSS
+# Sass
 sass:
   sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
+  style: compressed
 
-# Outputting
-permalink: /:categories/:title/
-timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-# Plugins
+# GitHub Pages Compatible Plugins
 plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
+  - jekyll-sitemap
   - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
 
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
+whitelist:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-redirect-from

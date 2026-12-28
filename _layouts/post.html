@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign read_mins = words | divided_by: 200 %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+
+<div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress__bar" id="reading-progress-bar"></div>
+</div>
+
+<div class="post-shell">
+  <main class="post-main" id="main-content">
+    <article class="post-article ed-card" itemscope itemtype="https://schema.org/BlogPosting">
+      <header class="post-header">
+        <a href="{{ '/blog/' | relative_url }}" class="post-back">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M19 12H5m6-6-6 6 6 6"></path>
+          </svg>
+          <span>All Posts</span>
+        </a>
+
+        <div class="post-meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+            {{ page.date | date: "%B %-d, %Y" }}
+          </time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ read_mins }} min read</span>
+          {% if page.updated %}
+            <span aria-hidden="true">&middot;</span>
+            <span>Updated {{ page.updated }}</span>
+          {% endif %}
+        </div>
+
+        <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+
+        {% if page.summary %}
+          <p class="post-summary" itemprop="description">{{ page.summary }}</p>
+        {% endif %}
+
+        {% if page.tags and page.tags.size > 0 %}
+          <div class="post-tags">
+            {% for tag in page.tags %}
+              <span class="post-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </header>
+
+      <div class="post-content prose" id="post-content" itemprop="articleBody">
+        {{ content }}
+      </div>
+
+      <nav class="post-pager" aria-label="Post navigation">
+        {% if page.previous.url %}
+          <a class="post-pager__item" href="{{ page.previous.url | relative_url }}">
+            <span class="post-pager__label">&larr; Previous</span>
+            <span class="post-pager__title">{{ page.previous.title }}</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+
+        {% if page.next.url %}
+          <a class="post-pager__item post-pager__item--next" href="{{ page.next.url | relative_url }}">
+            <span class="post-pager__label">Next &rarr;</span>
+            <span class="post-pager__title">{{ page.next.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    </article>
+  </main>
+
+  <aside class="post-toc" id="post-toc" aria-label="Table of Contents" hidden>
+    <div class="post-toc__inner ed-card">
+      <div class="post-toc__title">On This Page</div>
+      <nav class="post-toc__nav" id="post-toc-nav"></nav>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,112 @@
+// ============================================================================
+// Slate Ink (墨青灰) Design Tokens
+// Compatible with Ruby Sass 3.7 (github-pages gem) and sassc (Jekyll 4).
+// ============================================================================
+
+:root {
+  // Typography
+  --font-serif: "Newsreader", "Iowan Old Style", "Charter", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  // Light Mode — Slate Ink on misty harbour dawn
+  --bg: #f8fafc;
+  --veil: linear-gradient(
+    180deg,
+    rgba(248, 250, 252, 0.46) 0%,
+    rgba(250, 252, 254, 0.68) 48%,
+    rgba(248, 250, 252, 0.86) 100%
+  );
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-hover: rgba(255, 255, 255, 0.80);
+  --surface-subtle: rgba(255, 255, 255, 0.54);
+  --nav-bg: rgba(252, 253, 255, 0.72);
+
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --border-hover: rgba(31, 78, 120, 0.34);
+
+  --text: #171c24;
+  --text-muted: #465161;
+  --text-subtle: #6e7b8d;
+
+  --accent: #1f4e78;
+  --accent-hover: #173d60;
+  --accent-soft: rgba(31, 78, 120, 0.09);
+  --accent-underline: rgba(31, 78, 120, 0.34);
+
+  --code-bg: rgba(244, 247, 251, 0.88);
+  --code-inline-bg: rgba(15, 23, 42, 0.06);
+  --blockquote-bg: rgba(31, 78, 120, 0.05);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px -16px rgba(15, 23, 42, 0.10);
+  --shadow-avatar: 0 10px 26px -14px rgba(15, 23, 42, 0.24);
+  --shadow-toast: 0 10px 28px -8px rgba(15, 23, 42, 0.26);
+
+  // Soft borderless research interest pills
+  --pill-agents-bg: #eef2ff;
+  --pill-agents-fg: #3347b0;
+
+  --pill-infra-bg: #e7f4f9;
+  --pill-infra-fg: #135d76;
+
+  --pill-ai-bg: #f3eeff;
+  --pill-ai-fg: #5c3ea8;
+
+  --pill-safety-bg: #e6f6ee;
+  --pill-safety-fg: #12694a;
+
+  // Layout geometry
+  --nav-height: 58px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1018;
+  --veil: linear-gradient(
+    180deg,
+    rgba(11, 16, 24, 0.56) 0%,
+    rgba(12, 18, 28, 0.46) 46%,
+    rgba(11, 16, 24, 0.78) 100%
+  );
+  --surface: rgba(15, 22, 34, 0.56);
+  --surface-hover: rgba(19, 28, 43, 0.68);
+  --surface-subtle: rgba(15, 22, 34, 0.44);
+  --nav-bg: rgba(11, 16, 24, 0.68);
+
+  --border: rgba(220, 234, 252, 0.11);
+  --border-strong: rgba(220, 234, 252, 0.18);
+  --border-hover: rgba(130, 182, 228, 0.40);
+
+  --text: #eaf0f7;
+  --text-muted: #a6b3c2;
+  --text-subtle: #7c8b9e;
+
+  --accent: #7fb6e4;
+  --accent-hover: #a5cef0;
+  --accent-soft: rgba(127, 182, 228, 0.14);
+  --accent-underline: rgba(127, 182, 228, 0.36);
+
+  --code-bg: rgba(9, 13, 21, 0.72);
+  --code-inline-bg: rgba(220, 234, 252, 0.09);
+  --blockquote-bg: rgba(127, 182, 228, 0.08);
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.20), 0 12px 30px -16px rgba(0, 0, 0, 0.42);
+  --shadow-avatar: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-toast: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+
+  // Dark-tuned soft borderless research interest pills
+  --pill-agents-bg: rgba(99, 132, 232, 0.18);
+  --pill-agents-fg: #a9c2ff;
+
+  --pill-infra-bg: rgba(56, 178, 212, 0.18);
+  --pill-infra-fg: #8ad6ec;
+
+  --pill-ai-bg: rgba(155, 126, 226, 0.18);
+  --pill-ai-fg: #ccb9fa;
+
+  --pill-safety-bg: rgba(64, 178, 134, 0.18);
+  --pill-safety-fg: #8adbb8;
+}

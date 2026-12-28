@@ -1,6 +1,8 @@
-<script defer src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/theme-switch.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/lang-switch.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/ambient-fx.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
 
 {% include analytics.html %}
-{% include fetch_google_scholar_stats.html %}
+{% if site.author.googlescholar and site.author.googlescholar != "" %}
+  {% include fetch_google_scholar_stats.html %}
+{% endif %}

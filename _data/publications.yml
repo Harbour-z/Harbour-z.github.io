@@ -1,0 +1,31 @@
+# =====================================================================
+# Publications rendered on the homepage via _includes/publications.html
+#
+# While this list is empty (`[]`), the homepage displays a clean
+# reserved "Manuscripts in preparation" slot.
+#
+# When your first paper is ready, replace `[]` with entries like:
+#
+# - title: "Your Paper Title Here"
+#   authors:
+#     - "Zhidong Zhang"
+#     - "Collaborator A"
+#     - "Linkang Du"
+#   venue: "ICLR 2027"        # or "arXiv Preprint · 2026"
+#   highlight: "Oral"         # optional badge, e.g., "Spotlight", "Best Paper"
+#   summary: "One concise sentence describing the core contribution."
+#   scholar_id: ""            # optional Google Scholar paper ID for live citation badge
+#   links:
+#     paper: "https://arxiv.org/abs/xxxx.xxxxx"
+#     code: "https://github.com/Harbour-z/..."
+#     project: ""
+#   bibtex: |
+#     @article{zhang2026example,
+#       title={Your Paper Title Here},
+#       author={Zhang, Zhidong and Collaborator, A and Du, Linkang},
+#       journal={arXiv preprint},
+#       year={2026}
+#     }
+# =====================================================================
+
+[]

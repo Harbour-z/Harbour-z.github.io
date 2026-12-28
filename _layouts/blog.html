@@ -1,0 +1,123 @@
+---
+layout: default
+---
+{% assign all_posts = site.posts %}
+{% assign raw_tags = "" %}
+{% for p in all_posts %}
+  {% for tag in p.tags %}
+    {% assign raw_tags = raw_tags | append: tag | append: "|||" %}
+  {% endfor %}
+{% endfor %}
+{% assign unique_tags = raw_tags | split: "|||" | uniq | sort %}
+
+<main class="blog-index" id="main-content">
+  <header class="blog-header">
+    <div class="blog-header__top">
+      <div>
+        <h1 class="blog-header__title">{{ page.title | default: "Blog" }}</h1>
+        <p class="blog-header__subtitle">
+          {{ page.subtitle | default: "Long-form notes on AI Agents, AI Infra, agent post-training, and AI Safety." }}
+        </p>
+      </div>
+      <div class="blog-view-switch" role="tablist" aria-label="Blog view mode">
+        <button type="button" class="blog-view-btn is-active" data-blog-view="posts" role="tab" aria-selected="true">Posts</button>
+        <button type="button" class="blog-view-btn" data-blog-view="archive" role="tab" aria-selected="false">Archive</button>
+      </div>
+    </div>
+
+    <div class="blog-toolbar">
+      <div class="blog-tags" role="tablist" aria-label="Filter by tag">
+        <button type="button" class="blog-tag-tab is-active" data-blog-tag="all">
+          All <span class="blog-tag-count">{{ all_posts.size }}</span>
+        </button>
+        {% for tag in unique_tags %}
+          {% if tag != "" %}
+            {% assign tag_count = 0 %}
+            {% for p in all_posts %}
+              {% if p.tags contains tag %}
+                {% assign tag_count = tag_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+            <button type="button" class="blog-tag-tab" data-blog-tag="{{ tag | escape }}">
+              {{ tag }} <span class="blog-tag-count">{{ tag_count }}</span>
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <label class="blog-search" aria-label="Search posts">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" id="blog-search-input" placeholder="Filter posts..." autocomplete="off" />
+      </label>
+    </div>
+  </header>
+
+  {% if all_posts.size == 0 %}
+    <div class="blog-empty ed-card">
+      No posts published yet. Check back soon.
+    </div>
+  {% else %}
+    <!-- Posts Card Feed (Lil'Log + PRISM style) -->
+    <section class="blog-feed" id="blog-view-posts">
+      {% for post in all_posts %}
+        {% assign words = post.content | strip_html | number_of_words %}
+        {% assign read_mins = words | divided_by: 200 %}
+        {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+        {% assign post_summary = post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 230 %}
+        <article
+          class="post-card ed-card"
+          data-post-item
+          data-title="{{ post.title | downcase | escape }}"
+          data-summary="{{ post_summary | downcase | escape }}"
+          data-tags="{{ post.tags | join: ',' | escape }}"
+          data-year="{{ post.date | date: '%Y' }}">
+          <a class="post-card__link" href="{{ post.url | relative_url }}">
+            <h2 class="post-card__title">{{ post.title }}</h2>
+            <p class="post-card__excerpt">{{ post_summary }}</p>
+            <div class="post-card__meta">
+              <span>{{ post.date | date: "%b %-d, %Y" }} &middot; {{ read_mins }} min read &middot; {{ post.author | default: site.author.name }}</span>
+              {% if post.tags and post.tags.size > 0 %}
+                <span class="post-card__tags">{{ post.tags | join: " · " }}</span>
+              {% endif %}
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </section>
+
+    <!-- Archive View (Grouped by Year) -->
+    <section class="blog-archive ed-card" id="blog-view-archive" hidden>
+      {% assign posts_by_year = all_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+      {% for year_group in posts_by_year %}
+        <div class="archive-group" data-archive-group>
+          <h2 class="archive-year">{{ year_group.name }}</h2>
+          <ul class="archive-list">
+            {% for post in year_group.items %}
+              {% assign words = post.content | strip_html | number_of_words %}
+              {% assign read_mins = words | divided_by: 200 %}
+              {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+              {% assign post_summary = post.summary | default: post.excerpt | strip_html | strip_newlines %}
+              <li
+                class="archive-row"
+                data-post-item
+                data-title="{{ post.title | downcase | escape }}"
+                data-summary="{{ post_summary | downcase | escape }}"
+                data-tags="{{ post.tags | join: ',' | escape }}"
+                data-year="{{ year_group.name }}">
+                <a href="{{ post.url | relative_url }}" class="archive-row__title">{{ post.title }}</a>
+                <span class="archive-row__meta">{{ post.date | date: "%b %-d" }} &middot; {{ read_mins }} min</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+
+    <div class="blog-empty ed-card" id="blog-no-results" hidden>
+      No matching posts found. Try clearing the filter or search query.
+    </div>
+  {% endif %}
+</main>

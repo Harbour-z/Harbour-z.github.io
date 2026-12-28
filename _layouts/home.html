@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="home-grid">
+  <aside class="profile-rail" aria-label="Author Profile">
+    {% include author-profile.html %}
+  </aside>
+
+  <main class="home-main" id="main-content">
+    <article class="home-article" itemscope itemtype="https://schema.org/Person">
+      {{ content }}
+    </article>
+  </main>
+</div>

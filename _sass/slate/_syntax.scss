@@ -1,0 +1,33 @@
+// ============================================================================
+// Rouge Syntax Highlighting — Slate Ink Light & Dark Modes
+// ============================================================================
+
+.highlight {
+  color: #24292f;
+
+  .c, .c1, .cm, .cs, .cp { color: #6b7685; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: #8b3562; }
+  .n, .nx { color: #1f2937; }
+  .na, .nb, .nc, .nf, .nn { color: #1f4e78; }
+  .nd, .ne { color: #6c43a8; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx { color: #1a6949; }
+  .m, .mf, .mh, .mi, .mo, .il { color: #8c5619; }
+  .gd { color: #b42318; background: rgba(180, 35, 24, 0.08); }
+  .gi { color: #12694a; background: rgba(18, 105, 74, 0.08); }
+  .err { color: #b42318; }
+}
+
+[data-theme="dark"] .highlight {
+  color: #dce5f0;
+
+  .c, .c1, .cm, .cs, .cp { color: #7a8a9e; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: #e28ab6; }
+  .n, .nx { color: #dce5f0; }
+  .na, .nb, .nc, .nf, .nn { color: #7fb6e4; }
+  .nd, .ne { color: #c4aef7; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx { color: #84d6b1; }
+  .m, .mf, .mh, .mi, .mo, .il { color: #e5b877; }
+  .gd { color: #f68d85; background: rgba(246, 141, 133, 0.12); }
+  .gi { color: #84d6b1; background: rgba(132, 214, 177, 0.12); }
+  .err { color: #f68d85; }
+}

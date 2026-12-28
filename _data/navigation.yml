@@ -1,22 +1,16 @@
-# main links links
+# Primary homepage section anchors (the standalone Blog link is rendered separately in _includes/masthead.html)
 main:
-  - title: "About Me"
-    url: "/#about-me"
-
+  - title: "About"
+    url: "/#about"
   - title: "News"
-    url: "/#-news"
-
+    url: "/#news"
   - title: "Projects"
-    url: "/#-projects"
-
+    url: "/#projects"
   - title: "Publications"
-    url: "/#-publications"
-
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
-
-  - title: "Educations"
-    url: "/#-educations"
-
+    url: "/#publications"
   - title: "Internships"
-    url: "/#-internships"
+    url: "/#internships"
+  - title: "Education"
+    url: "/#education"
+  - title: "Honors"
+    url: "/#honors"

@@ -40,12 +40,11 @@ def fetch_author(scholar_id: str) -> dict:
 
 
 def main() -> int:
-    scholar_id = os.environ.get('GOOGLE_SCHOLAR_ID')
-    if not scholar_id:
-        print('[scholar] GOOGLE_SCHOLAR_ID not set', file=sys.stderr)
-        return 1
-
     os.makedirs('results', exist_ok=True)
+    scholar_id = os.environ.get('GOOGLE_SCHOLAR_ID', '').strip()
+    if not scholar_id:
+        print('[scholar] GOOGLE_SCHOLAR_ID not configured; skipping fetch.')
+        return 0
 
     try:
         author = fetch_author(scholar_id)
