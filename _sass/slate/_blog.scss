@@ -9,6 +9,14 @@
   padding: 46px 24px 64px;
 }
 
+// Pre-JS CSS guards: never render both languages simultaneously on first paint
+html[data-blog-lang="en"] [data-post-item][data-lang="zh"],
+html[data-blog-lang="zh"] [data-post-item][data-lang="en"],
+html[data-blog-lang="en"] .blog-tag-tab[data-tag-langs="zh"],
+html[data-blog-lang="zh"] .blog-tag-tab[data-tag-langs="en"] {
+  display: none;
+}
+
 .blog-header {
   margin-bottom: 26px;
 }

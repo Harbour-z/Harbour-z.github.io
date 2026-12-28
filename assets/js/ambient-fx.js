@@ -462,26 +462,26 @@
       var y = randomY ? Math.random() * height : -24 - Math.random() * 50;
 
       if (season === 'winter') {
-        // Mix of ~35% tiny distant frost sparkles (4.5..7px) and ~65% petite 6-arm crystals (7.5..13px)
-        var isMicro = Math.random() < 0.35;
+        // Ultra-petite mix: ~40% tiny frost sparkles (3..4.8px) and ~60% delicate 6-arm crystals (5.5..9.5px)
+        var isMicro = Math.random() < 0.40;
         var variant = isMicro ? 3 : Math.floor(Math.random() * 3);
-        var size = isMicro ? (4.5 + depth * 2.5) : (7.5 + depth * 5.5);
+        var size = isMicro ? (3.0 + depth * 1.8) : (5.5 + depth * 4.0);
         return {
           kind: 'snow',
           variant: variant,
           x: x,
           y: y,
           size: size,
-          vy: isMicro ? (11 + depth * 12) : (14 + depth * 16),
-          vx: -3 + Math.random() * 8,
-          swayAmp: 10 + depth * 18,
+          vy: isMicro ? (10 + depth * 11) : (13 + depth * 15),
+          vx: -3 + Math.random() * 7,
+          swayAmp: 9 + depth * 15,
           swayFreq: 0.32 + Math.random() * 0.42,
           phase: Math.random() * Math.PI * 2,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.36,
+          rotSpeed: (Math.random() - 0.5) * 0.34,
           alpha: dark
-            ? (isMicro ? (0.30 + depth * 0.30) : (0.38 + depth * 0.38))
-            : (isMicro ? (0.42 + depth * 0.28) : (0.44 + depth * 0.36))
+            ? (isMicro ? (0.30 + depth * 0.30) : (0.38 + depth * 0.36))
+            : (isMicro ? (0.40 + depth * 0.28) : (0.46 + depth * 0.34))
         };
       }
 

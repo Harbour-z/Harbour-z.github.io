@@ -28,21 +28,39 @@ layout: default
     </div>
 
     <div class="blog-toolbar">
+      {% assign en_post_count = 0 %}
+      {% for p in all_posts %}
+        {% assign pl = p.lang | default: 'en' %}
+        {% if pl == 'en' %}{% assign en_post_count = en_post_count | plus: 1 %}{% endif %}
+      {% endfor %}
       <div class="blog-tags" role="tablist" aria-label="Filter by tag">
         <button type="button" class="blog-tag-tab is-active" data-blog-tag="all">
           <span data-i18n-en="All" data-i18n-zh="全部">All</span>
-          <span class="blog-tag-count" data-tag-count>{{ all_posts.size }}</span>
+          <span class="blog-tag-count" data-tag-count>{{ en_post_count }}</span>
         </button>
         {% for tag in unique_tags %}
           {% if tag != "" %}
-            {% assign tag_count = 0 %}
+            {% assign en_c = 0 %}
+            {% assign zh_c = 0 %}
             {% for p in all_posts %}
               {% if p.tags contains tag %}
-                {% assign tag_count = tag_count | plus: 1 %}
+                {% assign pl = p.lang | default: 'en' %}
+                {% if pl == 'zh' %}
+                  {% assign zh_c = zh_c | plus: 1 %}
+                {% else %}
+                  {% assign en_c = en_c | plus: 1 %}
+                {% endif %}
               {% endif %}
             {% endfor %}
-            <button type="button" class="blog-tag-tab" data-blog-tag="{{ tag | escape }}">
-              {{ tag }} <span class="blog-tag-count" data-tag-count>{{ tag_count }}</span>
+            {% if en_c > 0 and zh_c > 0 %}
+              {% assign tag_langs = "en,zh" %}
+            {% elsif zh_c > 0 %}
+              {% assign tag_langs = "zh" %}
+            {% else %}
+              {% assign tag_langs = "en" %}
+            {% endif %}
+            <button type="button" class="blog-tag-tab" data-blog-tag="{{ tag | escape }}" data-tag-langs="{{ tag_langs }}">
+              {{ tag }} <span class="blog-tag-count" data-tag-count>{{ en_c }}</span>
             </button>
           {% endif %}
         {% endfor %}

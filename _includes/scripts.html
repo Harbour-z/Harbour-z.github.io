@@ -1,6 +1,7 @@
-<script defer src="{{ '/assets/js/theme-switch.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/ambient-fx.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+{% assign asset_ver = site.time | date: '%s' %}
+<script defer src="{{ '/assets/js/theme-switch.js' | relative_url }}?v={{ asset_ver }}"></script>
+<script defer src="{{ '/assets/js/ambient-fx.js' | relative_url }}?v={{ asset_ver }}"></script>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_ver }}"></script>
 
 {% include analytics.html %}
 {% if site.author.googlescholar and site.author.googlescholar != "" %}
