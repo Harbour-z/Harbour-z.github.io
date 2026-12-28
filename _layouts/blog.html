@@ -10,25 +10,28 @@ layout: default
 {% endfor %}
 {% assign unique_tags = raw_tags | split: "|||" | uniq | sort %}
 
-<main class="blog-index" id="main-content">
+<main class="blog-index" id="main-content" data-blog-index>
   <header class="blog-header">
     <div class="blog-header__top">
       <div>
-        <h1 class="blog-header__title">{{ page.title | default: "Blog" }}</h1>
-        <p class="blog-header__subtitle">
-          {{ page.subtitle | default: "Long-form notes on AI Agents, AI Infra, agent post-training, and AI Safety." }}
+        <h1 class="blog-header__title" data-i18n-en="Blog" data-i18n-zh="博客">Blog</h1>
+        <p class="blog-header__subtitle"
+           data-i18n-en="Long-form notes on AI Agents, AI Infra, agent post-training, and AI Safety."
+           data-i18n-zh="关于 AI Agents、AI Infra、Agent 后训练与 AI Safety 的长文技术笔记与研究随笔。">
+          Long-form notes on AI Agents, AI Infra, agent post-training, and AI Safety.
         </p>
       </div>
       <div class="blog-view-switch" role="tablist" aria-label="Blog view mode">
-        <button type="button" class="blog-view-btn is-active" data-blog-view="posts" role="tab" aria-selected="true">Posts</button>
-        <button type="button" class="blog-view-btn" data-blog-view="archive" role="tab" aria-selected="false">Archive</button>
+        <button type="button" class="blog-view-btn is-active" data-blog-view="posts" role="tab" aria-selected="true" data-i18n-en="Posts" data-i18n-zh="文章">Posts</button>
+        <button type="button" class="blog-view-btn" data-blog-view="archive" role="tab" aria-selected="false" data-i18n-en="Archive" data-i18n-zh="归档">Archive</button>
       </div>
     </div>
 
     <div class="blog-toolbar">
       <div class="blog-tags" role="tablist" aria-label="Filter by tag">
         <button type="button" class="blog-tag-tab is-active" data-blog-tag="all">
-          All <span class="blog-tag-count">{{ all_posts.size }}</span>
+          <span data-i18n-en="All" data-i18n-zh="全部">All</span>
+          <span class="blog-tag-count" data-tag-count>{{ all_posts.size }}</span>
         </button>
         {% for tag in unique_tags %}
           {% if tag != "" %}
@@ -39,7 +42,7 @@ layout: default
               {% endif %}
             {% endfor %}
             <button type="button" class="blog-tag-tab" data-blog-tag="{{ tag | escape }}">
-              {{ tag }} <span class="blog-tag-count">{{ tag_count }}</span>
+              {{ tag }} <span class="blog-tag-count" data-tag-count>{{ tag_count }}</span>
             </button>
           {% endif %}
         {% endfor %}
@@ -50,26 +53,42 @@ layout: default
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="search" id="blog-search-input" placeholder="Filter posts..." autocomplete="off" />
+        <input
+          type="search"
+          id="blog-search-input"
+          placeholder="Filter posts..."
+          data-placeholder-en="Filter posts..."
+          data-placeholder-zh="搜索文章..."
+          autocomplete="off" />
       </label>
     </div>
   </header>
 
   {% if all_posts.size == 0 %}
-    <div class="blog-empty ed-card">
+    <div class="blog-empty ed-card"
+         data-i18n-en="No posts published yet. Check back soon."
+         data-i18n-zh="暂未发布文章，敬请期待。">
       No posts published yet. Check back soon.
     </div>
   {% else %}
     <!-- Posts Card Feed (Lil'Log + PRISM style) -->
     <section class="blog-feed" id="blog-view-posts">
       {% for post in all_posts %}
-        {% assign words = post.content | strip_html | number_of_words %}
-        {% assign read_mins = words | divided_by: 200 %}
+        {% assign post_lang = post.lang | default: 'en' %}
+        {% if post_lang == 'zh' %}
+          {% assign cjk_chars = post.content | strip_html | strip_newlines | size %}
+          {% assign read_mins = cjk_chars | divided_by: 350 %}
+        {% else %}
+          {% assign words = post.content | strip_html | number_of_words %}
+          {% assign read_mins = words | divided_by: 200 %}
+        {% endif %}
         {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
         {% assign post_summary = post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 230 %}
         <article
           class="post-card ed-card"
           data-post-item
+          data-lang="{{ post_lang }}"
+          data-translation-id="{{ post.translation_id | default: '' | escape }}"
           data-title="{{ post.title | downcase | escape }}"
           data-summary="{{ post_summary | downcase | escape }}"
           data-tags="{{ post.tags | join: ',' | escape }}"
@@ -78,7 +97,11 @@ layout: default
             <h2 class="post-card__title">{{ post.title }}</h2>
             <p class="post-card__excerpt">{{ post_summary }}</p>
             <div class="post-card__meta">
-              <span>{{ post.date | date: "%b %-d, %Y" }} &middot; {{ read_mins }} min read &middot; {{ post.author | default: site.author.name }}</span>
+              {% if post_lang == 'zh' %}
+                <span>{{ post.date | date: "%Y年%-m月%-d日" }} &middot; 约 {{ read_mins }} 分钟阅读 &middot; {{ post.author | default: site.author.cn_name }}</span>
+              {% else %}
+                <span>{{ post.date | date: "%b %-d, %Y" }} &middot; {{ read_mins }} min read &middot; {{ post.author | default: site.author.name }}</span>
+              {% endif %}
               {% if post.tags and post.tags.size > 0 %}
                 <span class="post-card__tags">{{ post.tags | join: " · " }}</span>
               {% endif %}
@@ -96,19 +119,31 @@ layout: default
           <h2 class="archive-year">{{ year_group.name }}</h2>
           <ul class="archive-list">
             {% for post in year_group.items %}
-              {% assign words = post.content | strip_html | number_of_words %}
-              {% assign read_mins = words | divided_by: 200 %}
+              {% assign post_lang = post.lang | default: 'en' %}
+              {% if post_lang == 'zh' %}
+                {% assign cjk_chars = post.content | strip_html | strip_newlines | size %}
+                {% assign read_mins = cjk_chars | divided_by: 350 %}
+              {% else %}
+                {% assign words = post.content | strip_html | number_of_words %}
+                {% assign read_mins = words | divided_by: 200 %}
+              {% endif %}
               {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
               {% assign post_summary = post.summary | default: post.excerpt | strip_html | strip_newlines %}
               <li
                 class="archive-row"
                 data-post-item
+                data-lang="{{ post_lang }}"
+                data-translation-id="{{ post.translation_id | default: '' | escape }}"
                 data-title="{{ post.title | downcase | escape }}"
                 data-summary="{{ post_summary | downcase | escape }}"
                 data-tags="{{ post.tags | join: ',' | escape }}"
                 data-year="{{ year_group.name }}">
                 <a href="{{ post.url | relative_url }}" class="archive-row__title">{{ post.title }}</a>
-                <span class="archive-row__meta">{{ post.date | date: "%b %-d" }} &middot; {{ read_mins }} min</span>
+                {% if post_lang == 'zh' %}
+                  <span class="archive-row__meta">{{ post.date | date: "%-m月%-d日" }} &middot; {{ read_mins }} 分钟</span>
+                {% else %}
+                  <span class="archive-row__meta">{{ post.date | date: "%b %-d" }} &middot; {{ read_mins }} min</span>
+                {% endif %}
               </li>
             {% endfor %}
           </ul>
@@ -116,8 +151,13 @@ layout: default
       {% endfor %}
     </section>
 
-    <div class="blog-empty ed-card" id="blog-no-results" hidden>
+    <div class="blog-empty ed-card" id="blog-no-results" hidden
+         data-i18n-en="No matching posts found. Try clearing the filter or search query."
+         data-i18n-zh="未找到匹配的文章，试试清空筛选条件或搜索关键词。">
       No matching posts found. Try clearing the filter or search query.
     </div>
+
+    <!-- Subtle hint when single-language posts exist in the other language -->
+    <div class="blog-lang-hint" id="blog-other-lang-hint" hidden></div>
   {% endif %}
 </main>

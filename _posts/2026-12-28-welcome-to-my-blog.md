@@ -1,18 +1,20 @@
 ---
 layout: post
+lang: en
+translation_id: welcome-to-my-blog
 title: "Welcome to My Research Blog: Notes on AI Infra, Agents, and Writing"
 date: 2026-12-28 12:00:00 +0800
 tags:
   - AI Agents
   - AI Infra
   - Notes
-summary: "A short starter post explaining why I keep an independent blog alongside my academic homepage, plus a quick reference for math equations, code blocks, and TOC formatting."
+summary: "A short starter post explaining why I keep an independent bilingual blog alongside my academic homepage, plus a quick reference for math equations, code blocks, and TOC formatting."
 math: true
 ---
 
 This blog is a dedicated space — separate from my personal profile — for longer technical notes, paper readings, and engineering takeaways on **AI Agents**, **AI Infra**, **agent post-training**, and **AI Safety**.
 
-Writing forces clarity. Whenever an idea from an experiment, a system bottleneck, or a paper reading feels worth revisiting months later, I will distill it into a self-contained note here.
+Writing forces clarity. Whenever an idea from an experiment, a system bottleneck, or a paper reading feels worth revisiting months later, I will distill it into a self-contained note here. The blog supports **English / 中文** switching independently of the homepage — use the `EN / 中` toggle in the top bar (or the translation link above) to switch languages at any time.
 
 ## What I Plan to Write About
 
@@ -24,7 +26,7 @@ My current explorations sit at the intersection of **systems efficiency** and **
 
 ## Formatting Reference (Math, Code, and Structure)
 
-This blog natively supports **LaTeX math (MathJax 3)**, **syntax-highlighted code blocks with one-click copy**, and an **automatic Table of Contents** generated from `##` and `###` headings.
+This blog natively supports **LaTeX math (MathJax 3)**, **syntax-highlighted code blocks with one-click copy**, **bilingual EN / 中文 pairing**, and an **automatic Table of Contents** generated from `##` and `###` headings.
 
 ### Mathematical Notation
 
@@ -55,12 +57,14 @@ def trajectory_return(steps: list[AgentStep], gamma: float = 0.99) -> float:
     return total
 ```
 
-### Callouts and Tables
+### Callouts and Front Matter
 
-> **Tip for future posts:** Drop any Markdown file named `YYYY-MM-DD-your-slug.md` into `_posts/` with `layout: post`, `title`, `date`, `tags`, and `summary` in its YAML front matter. Tag counts, search indexing, archive grouping, reading time, and the RSS feed update automatically on build.
+> **Tip for future posts:** Drop any Markdown file named `YYYY-MM-DD-your-slug.md` into `_posts/` with `lang: en` or `lang: zh`. To pair English and Chinese versions of the same post, simply give both files the same `translation_id`.
 
 | Front Matter Field | Purpose | Example |
 | :--- | :--- | :--- |
+| `lang` | Post language (`en` or `zh`) | `en` |
+| `translation_id` | Links paired EN/ZH versions (optional) | `welcome-to-my-blog` |
 | `title` | Post headline | `"Notes on Agent Rollout Infra"` |
 | `date` | Publish timestamp (`+0800`) | `2026-12-28 12:00:00 +0800` |
 | `tags` | Powers `/blog/` tag filter tabs | `[AI Infra, AI Agents]` |

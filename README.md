@@ -13,8 +13,8 @@ Personal academic homepage and standalone research blog of **Zhidong Zhang (张�
 
 - **Palette & Aesthetic:** *Slate Ink (墨青灰)* — editorial academic typography (`Newsreader` headings + `Inter` body + `JetBrains Mono` metadata/code) on high-transparency misty harbour (light) and twilight alpine (dark) backdrops with frosted glass surfaces.
 - **Two-Column Academic Homepage (`/`):** Sticky left profile rail + structured right content column (About + soft-tint research interest pills, News, Projects, Publications, Internships, Education, Honors & Awards). Old `/cn/` and `/about/` paths redirect cleanly to `/`.
-- **Standalone Blog (`/blog/`):** Completely separated from the homepage profile rail (inspired by Lil'Log). Includes tag filtering, live search, Posts/Archive toggle, auto-generated sticky right Table of Contents, reading progress hairline bar, MathJax 3 equations, and syntax-highlighted code blocks with one-click copy.
-- **Seasonal & Starlight Ambient FX:** Subtle HiDPI canvas particles (`assets/js/ambient-fx.js`) that auto-adapt by month (winter 6-fold crystalline snowflakes, spring sakura petals, summer sun-motes, autumn ginkgo/maple leaves) and render quiet night stars (plus soft snowflakes in winter) in dark mode. Toggleable in the footer; honors `prefers-reduced-motion`.
+- **Standalone Bilingual Blog (`/blog/`):** Completely separated from the homepage profile rail (inspired by Lil'Log), with its own `EN / 中` language switcher (the homepage stays pure English). Includes per-language post/tag filtering, live search, Posts/Archive toggle, paired EN/ZH post switching via `translation_id`, auto-generated sticky right Table of Contents, reading progress hairline bar, MathJax 3 equations, and syntax-highlighted code blocks with one-click copy.
+- **Seasonal & Starlight Ambient FX:** Subtle HiDPI canvas particles (`assets/js/ambient-fx.js`) that auto-adapt by month (petite 6-arm winter frost crystals, spring sakura petals, summer sun-motes, autumn ginkgo/maple leaves) and render quiet night stars (plus delicate snow crystals in winter) in dark mode. Toggleable in the footer; honors `prefers-reduced-motion`.
 
 ---
 
@@ -25,7 +25,7 @@ Personal academic homepage and standalone research blog of **Zhidong Zhang (张�
 | `_config.yml` | Global site metadata, author sidebar profile (`author.*`), permalink rules (`/blog/:year/:month/:day/:title/`), and plugins |
 | `_pages/about.md` | **Homepage content**: About bio, research interest pills, News, Internships, Education, Honors & Awards |
 | `_pages/blog.md` | Standalone `/blog/` index page entry |
-| `_posts/` | **All blog posts** (`YYYY-MM-DD-slug.md`) |
+| `_posts/` | **All blog posts** (`YYYY-MM-DD-slug.md` for EN, `YYYY-MM-DD-slug-zh.md` for ZH) |
 | `_data/projects.yml` | Featured open-source projects rendered in the Projects section |
 | `_data/publications.yml` | Publications list (empty `[]` displays a clean placeholder; adding entries automatically renders cards + BibTeX drawer) |
 | `_data/navigation.yml` | Top masthead anchor links on the homepage |
@@ -35,7 +35,7 @@ Personal academic homepage and standalone research blog of **Zhidong Zhang (张�
 | `_layouts/` | Page layouts: `default.html`, `home.html`, `blog.html`, `post.html` |
 | `_includes/` | Reusable partials: `head.html`, `head/custom.html`, `seo.html`, `masthead.html`, `author-profile.html`, `projects.html`, `publications.html`, `footer.html`, `scripts.html` |
 | `_sass/slate/` | Modular Slate Ink SCSS partials (`_tokens`, `_base`, `_layout`, `_components`, `_blog`, `_syntax`, `_print`) imported by `assets/css/main.scss` |
-| `assets/js/` | `theme-switch.js` (light/dark), `ambient-fx.js` (seasonal/starlight canvas), `site.js` (copy email, BibTeX, blog filters, post TOC, progress bar, code copy) |
+| `assets/js/` | `theme-switch.js` (light/dark), `ambient-fx.js` (seasonal/starlight canvas), `site.js` (copy email, BibTeX, blog EN/中文 switching & filters, post TOC, progress bar, code copy) |
 | `google_scholar_crawler/` | Optional GitHub Actions script to sync Google Scholar citation counts |
 
 ---
@@ -44,17 +44,15 @@ Personal academic homepage and standalone research blog of **Zhidong Zhang (张�
 
 Whenever a new article/draft is ready (including when pasted directly into a future AI chat), follow these exact steps to publish it to `/blog/`:
 
-### 1. Create the Markdown file under `_posts/`
+### 1. Create the Markdown file(s) under `_posts/`
 
-Use the filename pattern:
+The blog supports **single-language posts** (English-only or Chinese-only) as well as **paired bilingual posts** (EN + 中文):
 
-```text
-_posts/YYYY-MM-DD-short-english-slug.md
-```
-
-- Use lowercase ASCII letters, digits, and hyphens for `<short-english-slug>` (e.g., `_posts/2026-12-30-agent-rollout-infra.md`).
-- The published URL is automatically generated as:
-  `https://zhidongzhang.top/blog/YYYY/MM/DD/<short-english-slug>/`
+- **English post:** `_posts/YYYY-MM-DD-short-english-slug.md` (`lang: en`)
+- **Chinese post:** `_posts/YYYY-MM-DD-short-english-slug-zh.md` (`lang: zh`)
+- Always use lowercase ASCII letters, digits, and hyphens in the filename slug (even for Chinese posts) so URLs remain clean and portable:
+  - EN URL: `/blog/YYYY/MM/DD/<short-english-slug>/`
+  - ZH URL: `/blog/YYYY/MM/DD/<short-english-slug>-zh/`
 
 ### 2. Add YAML Front Matter
 
@@ -63,6 +61,8 @@ Place the following front matter at the very top of the file:
 ```yaml
 ---
 layout: post
+lang: zh                     # "en" or "zh" (defaults to "en" if omitted)
+translation_id: rollout-infra # Optional: set the SAME id on paired EN & ZH files
 title: "Your Article Title Here"
 date: 2026-12-30 12:00:00 +0800
 tags:
@@ -70,12 +70,14 @@ tags:
   - AI Agents
 summary: "A concise 1–2 sentence abstract shown on /blog/ feed cards and SEO metadata."
 math: true
-# updated: "2027-01-05"   # Optional: shown in post header when set
+# updated: "2027-01-05"      # Optional: shown in post header when set
 ---
 ```
 
-**Conventions:**
-- Keep `tags` consistent with existing categories when possible (e.g., `AI Agents`, `AI Infra`, `Post-Training`, `AI Safety`, `Systems`, `Paper Notes`, `Notes`). New tags automatically appear in the `/blog/` filter bar with counts.
+**Bilingual Conventions:**
+- **Paired bilingual article:** Create both `YYYY-MM-DD-slug.md` (`lang: en`) and `YYYY-MM-DD-slug-zh.md` (`lang: zh`) with the **same `translation_id`**. On `/blog/`, each language mode shows only its matching card (zero duplicates); inside the article, both the masthead `EN / 中` toggle and the inline `阅读中文版` / `Read in English` button jump directly between the two versions.
+- **Single-language article (e.g. Chinese-only draft):** Create just `YYYY-MM-DD-slug-zh.md` with `lang: zh` (omit `translation_id`). In `/blog/` Chinese mode it displays normally; in English mode a subtle cross-language notice lets visitors know additional Chinese-only posts exist and switch with one click.
+- Keep `tags` consistent with existing categories when possible (e.g., `AI Agents`, `AI Infra`, `Post-Training`, `AI Safety`, `Systems`, `Paper Notes`, `Notes` / `随笔`). Tag counts and visibility auto-adjust per active blog language.
 - `summary` is strongly recommended so `/blog/` cards and Open Graph previews display a crisp description instead of raw truncated Markdown.
 - `math: true` is enabled by default for all posts (`_config.yml`), supporting `$inline$` and `$$display$$` LaTeX via MathJax 3.
 

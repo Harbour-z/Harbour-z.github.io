@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {% include seo.html %}
 
-<!-- Prevent flash of incorrect theme before stylesheet paints -->
+<!-- Prevent flash of incorrect theme (and blog language on /blog/ routes) before paint -->
 <script>
 (function () {
   try {
@@ -12,6 +12,22 @@
       : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {}
+  {% if page.layout == 'blog' or page.layout == 'post' or page.url contains '/blog' %}
+  try {
+    var pageLang = '{{ page.lang | default: "" }}';
+    var urlLang = '';
+    if (window.URLSearchParams) {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'zh') urlLang = q;
+    }
+    var savedLang = localStorage.getItem('blog-lang-preference');
+    var blogLang = pageLang || urlLang || (savedLang === 'zh' || savedLang === 'en' ? savedLang : 'en');
+    document.documentElement.setAttribute('data-blog-lang', blogLang);
+    if (pageLang || urlLang) {
+      localStorage.setItem('blog-lang-preference', blogLang);
+    }
+  } catch (e) {}
+  {% endif %}
 })();
 </script>
 

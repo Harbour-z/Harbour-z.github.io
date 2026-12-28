@@ -2,6 +2,7 @@
 {% if page.layout == 'blog' or page.layout == 'post' or page.url contains '/blog' %}
   {% assign is_blog = true %}
 {% endif %}
+{% assign initial_lang = page.lang | default: 'en' %}
 
 <header class="masthead" id="site-masthead">
   <div class="masthead__inner">
@@ -11,9 +12,13 @@
 
     <nav class="masthead__nav" aria-label="Primary navigation">
       {% if is_blog %}
-        <a class="masthead__link" href="{{ '/' | relative_url }}">Homepage</a>
+        <a class="masthead__link" href="{{ '/' | relative_url }}" data-i18n-en="Homepage" data-i18n-zh="主页">
+          {% if initial_lang == 'zh' %}主页{% else %}Homepage{% endif %}
+        </a>
         <span class="masthead__sep" aria-hidden="true"></span>
-        <a class="masthead__link is-accent is-active" href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a class="masthead__link is-accent is-active" href="{{ '/blog/' | relative_url }}" data-i18n-en="Blog" data-i18n-zh="博客">
+          {% if initial_lang == 'zh' %}博客{% else %}Blog{% endif %}
+        </a>
       {% else %}
         {% for item in site.data.navigation.main %}
           <a class="masthead__link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
@@ -24,9 +29,16 @@
     </nav>
 
     <div class="masthead__actions">
-      <a class="masthead__mobile-blog" href="{% if is_blog %}{{ '/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">
-        {% if is_blog %}Home{% else %}Blog{% endif %}
+      <a class="masthead__mobile-blog" href="{% if is_blog %}{{ '/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}"{% if is_blog %} data-i18n-en="Home" data-i18n-zh="主页"{% endif %}>
+        {% if is_blog %}{% if initial_lang == 'zh' %}主页{% else %}Home{% endif %}{% else %}Blog{% endif %}
       </a>
+
+      {% if is_blog %}
+        <div class="lang-switch" role="group" aria-label="Blog language switch">
+          <button type="button" class="lang-switch__btn{% if initial_lang != 'zh' %} is-active{% endif %}" data-set-blog-lang="en" aria-pressed="{% if initial_lang != 'zh' %}true{% else %}false{% endif %}">EN</button>
+          <button type="button" class="lang-switch__btn{% if initial_lang == 'zh' %} is-active{% endif %}" data-set-blog-lang="zh" aria-pressed="{% if initial_lang == 'zh' %}true{% else %}false{% endif %}">中</button>
+        </div>
+      {% endif %}
 
       <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">

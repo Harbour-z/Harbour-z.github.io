@@ -1,9 +1,21 @@
+{% assign is_blog = false %}
+{% if page.layout == 'blog' or page.layout == 'post' or page.url contains '/blog' %}
+  {% assign is_blog = true %}
+{% endif %}
+{% assign initial_lang = page.lang | default: 'en' %}
+
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__left">
       &copy; {{ 'now' | date: "%Y" }} {{ site.author.name }} ({{ site.author.cn_name }})
       <span class="site-footer__sep" aria-hidden="true">&middot;</span>
-      {{ site.author.affiliation }}
+      {% if is_blog %}
+        <span data-i18n-en="{{ site.author.affiliation }}" data-i18n-zh="西安交通大学">
+          {% if initial_lang == 'zh' %}西安交通大学{% else %}{{ site.author.affiliation }}{% endif %}
+        </span>
+      {% else %}
+        {{ site.author.affiliation }}
+      {% endif %}
     </div>
 
     <div class="site-footer__right">
@@ -11,7 +23,13 @@
         Ambient FX: On
       </button>
       <span class="site-footer__sep" aria-hidden="true">&middot;</span>
-      <span>Updated {{ site.time | date: "%b %Y" }}</span>
+      {% if is_blog %}
+        <span data-i18n-en="Updated {{ site.time | date: '%b %Y' }}" data-i18n-zh="更新于 {{ site.time | date: '%Y年%-m月' }}">
+          {% if initial_lang == 'zh' %}更新于 {{ site.time | date: "%Y年%-m月" }}{% else %}Updated {{ site.time | date: "%b %Y" }}{% endif %}
+        </span>
+      {% else %}
+        <span>Updated {{ site.time | date: "%b %Y" }}</span>
+      {% endif %}
     </div>
   </div>
 </footer>

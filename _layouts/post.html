@@ -1,9 +1,43 @@
 ---
 layout: default
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign read_mins = words | divided_by: 200 %}
+{% assign post_lang = page.lang | default: 'en' %}
+{% if post_lang == 'zh' %}
+  {% assign cjk_chars = content | strip_html | strip_newlines | size %}
+  {% assign read_mins = cjk_chars | divided_by: 350 %}
+{% else %}
+  {% assign words = content | strip_html | number_of_words %}
+  {% assign read_mins = words | divided_by: 200 %}
+{% endif %}
 {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+
+{% comment %} Find paired translation if translation_id is shared {% endcomment %}
+{% assign alt_post = nil %}
+{% if page.translation_id and page.translation_id != "" %}
+  {% for p in site.posts %}
+    {% assign p_lang = p.lang | default: 'en' %}
+    {% if p.translation_id == page.translation_id and p_lang != post_lang %}
+      {% assign alt_post = p %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% comment %} Compute same-language previous / next posts for pager {% endcomment %}
+{% assign prev_same = nil %}
+{% assign next_same = nil %}
+{% assign seen_current = false %}
+{% for p in site.posts %}
+  {% assign p_lang = p.lang | default: 'en' %}
+  {% if p_lang == post_lang %}
+    {% if p.url == page.url %}
+      {% assign seen_current = true %}
+    {% elsif seen_current == false %}
+      {% assign next_same = p %}
+    {% elsif prev_same == nil %}
+      {% assign prev_same = p %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
 
 <div class="reading-progress" aria-hidden="true">
   <div class="reading-progress__bar" id="reading-progress-bar"></div>
@@ -11,24 +45,45 @@ layout: default
 
 <div class="post-shell">
   <main class="post-main" id="main-content">
-    <article class="post-article ed-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <article
+      class="post-article ed-card"
+      data-post-lang="{{ post_lang }}"
+      data-alt-url="{% if alt_post %}{{ alt_post.url | relative_url }}{% endif %}"
+      itemscope
+      itemtype="https://schema.org/BlogPosting">
       <header class="post-header">
-        <a href="{{ '/blog/' | relative_url }}" class="post-back">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M19 12H5m6-6-6 6 6 6"></path>
-          </svg>
-          <span>All Posts</span>
-        </a>
+        <div class="post-top-bar">
+          <a href="{{ '/blog/' | relative_url }}" class="post-back">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M19 12H5m6-6-6 6 6 6"></path>
+            </svg>
+            <span data-i18n-en="All Posts" data-i18n-zh="全部文章">{% if post_lang == 'zh' %}全部文章{% else %}All Posts{% endif %}</span>
+          </a>
+
+          {% if alt_post %}
+            <a href="{{ alt_post.url | relative_url }}" class="post-alt-lang" data-switch-post-lang="{% if post_lang == 'zh' %}en{% else %}zh{% endif %}">
+              <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              <span>{% if post_lang == 'zh' %}Read in English{% else %}阅读中文版{% endif %}</span>
+            </a>
+          {% endif %}
+        </div>
 
         <div class="post-meta">
           <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-            {{ page.date | date: "%B %-d, %Y" }}
+            {% if post_lang == 'zh' %}
+              {{ page.date | date: "%Y年%-m月%-d日" }}
+            {% else %}
+              {{ page.date | date: "%B %-d, %Y" }}
+            {% endif %}
           </time>
           <span aria-hidden="true">&middot;</span>
-          <span>{{ read_mins }} min read</span>
+          <span>{% if post_lang == 'zh' %}约 {{ read_mins }} 分钟阅读{% else %}{{ read_mins }} min read{% endif %}</span>
           {% if page.updated %}
             <span aria-hidden="true">&middot;</span>
-            <span>Updated {{ page.updated }}</span>
+            <span>{% if post_lang == 'zh' %}更新于 {{ page.updated }}{% else %}Updated {{ page.updated }}{% endif %}</span>
           {% endif %}
         </div>
 
@@ -51,29 +106,31 @@ layout: default
         {{ content }}
       </div>
 
-      <nav class="post-pager" aria-label="Post navigation">
-        {% if page.previous.url %}
-          <a class="post-pager__item" href="{{ page.previous.url | relative_url }}">
-            <span class="post-pager__label">&larr; Previous</span>
-            <span class="post-pager__title">{{ page.previous.title }}</span>
-          </a>
-        {% else %}
-          <span></span>
-        {% endif %}
+      {% if prev_same or next_same %}
+        <nav class="post-pager" aria-label="Post navigation">
+          {% if prev_same %}
+            <a class="post-pager__item" href="{{ prev_same.url | relative_url }}">
+              <span class="post-pager__label" data-i18n-en="← Previous" data-i18n-zh="← 上一篇">{% if post_lang == 'zh' %}&larr; 上一篇{% else %}&larr; Previous{% endif %}</span>
+              <span class="post-pager__title">{{ prev_same.title }}</span>
+            </a>
+          {% else %}
+            <span></span>
+          {% endif %}
 
-        {% if page.next.url %}
-          <a class="post-pager__item post-pager__item--next" href="{{ page.next.url | relative_url }}">
-            <span class="post-pager__label">Next &rarr;</span>
-            <span class="post-pager__title">{{ page.next.title }}</span>
-          </a>
-        {% endif %}
-      </nav>
+          {% if next_same %}
+            <a class="post-pager__item post-pager__item--next" href="{{ next_same.url | relative_url }}">
+              <span class="post-pager__label" data-i18n-en="Next →" data-i18n-zh="下一篇 →">{% if post_lang == 'zh' %}下一篇 &rarr;{% else %}Next &rarr;{% endif %}</span>
+              <span class="post-pager__title">{{ next_same.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
     </article>
   </main>
 
   <aside class="post-toc" id="post-toc" aria-label="Table of Contents" hidden>
     <div class="post-toc__inner ed-card">
-      <div class="post-toc__title">On This Page</div>
+      <div class="post-toc__title" data-i18n-en="On This Page" data-i18n-zh="文章目录">{% if post_lang == 'zh' %}文章目录{% else %}On This Page{% endif %}</div>
       <nav class="post-toc__nav" id="post-toc-nav"></nav>
     </div>
   </aside>

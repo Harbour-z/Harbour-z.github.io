@@ -63,136 +63,132 @@
   // =========================================================================
 
   /**
-   * 6-fold Crystalline Snowflake Sprites (variants 0, 1, 2)
-   * Variant 0: Classic Stellar Dendrite (dual chevron herringbone branches + hex core)
-   * Variant 1: Fern-Branch Crystal (3 cascading branch pairs + nodal facets)
-   * Variant 2: Hexagonal Star Plate (crisp inner hex prism + spear rays + bevels)
+   * Petite, Razor-Fine 6-Fold Crystalline Snowflake Sprites (variants 0..3)
+   * Designed with generous negative space and slender strokes so they stay
+   * jewel-like and crisp at small sizes (7.5px..13.5px) instead of chunky.
+   * - Variant 0: Minimal 6-arm crystal with single slender 60-deg outer V-branch
+   * - Variant 1: Nordic 6+6 alternating star crystal (long primary + short secondary rays)
+   * - Variant 2: Airy 6-arm frost needle with two fine, open chevron barbs
+   * - Variant 3: Distant micro frost sparkle (subtle atmospheric depth flake)
    */
   function makeSnowflakeSprite(variant, dark) {
     var S = 128;
     var cx = S / 2;
     var cy = S / 2;
-    var R = 50;
+    var R = 54;
     var c = createOffscreen(S);
     var ctx = c.getContext('2d');
 
-    // Subtle soft atmospheric halo behind crystal so it never looks harsh or flat
-    var halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, R + 8);
+    if (variant === 3) {
+      // Soft tiny distant frost micro-sparkle
+      var g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 38);
+      if (dark) {
+        g.addColorStop(0, 'rgba(235, 246, 255, 0.92)');
+        g.addColorStop(0.42, 'rgba(180, 214, 248, 0.36)');
+        g.addColorStop(1, 'rgba(180, 214, 248, 0)');
+      } else {
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        g.addColorStop(0.45, 'rgba(130, 162, 194, 0.36)');
+        g.addColorStop(1, 'rgba(130, 162, 194, 0)');
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny crisp 6-ray star core inside the frost mote
+      ctx.strokeStyle = dark ? 'rgba(240, 248, 255, 0.95)' : 'rgba(104, 138, 174, 0.55)';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      for (var m = 0; m < 6; m++) {
+        var ma = (m * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ma) * 26, cy + Math.sin(ma) * 26);
+        ctx.stroke();
+      }
+      return c;
+    }
+
+    // Whisper-soft frost halo (very restrained)
+    var halo = ctx.createRadialGradient(cx, cy, 2, cx, cy, R);
     if (dark) {
-      halo.addColorStop(0, 'rgba(204, 230, 255, 0.24)');
-      halo.addColorStop(0.65, 'rgba(148, 196, 242, 0.08)');
+      halo.addColorStop(0, 'rgba(210, 234, 255, 0.16)');
+      halo.addColorStop(0.55, 'rgba(148, 196, 242, 0.04)');
       halo.addColorStop(1, 'rgba(148, 196, 242, 0)');
     } else {
-      halo.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
-      halo.addColorStop(0.6, 'rgba(142, 174, 206, 0.16)');
-      halo.addColorStop(1, 'rgba(142, 174, 206, 0)');
+      halo.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+      halo.addColorStop(0.55, 'rgba(150, 180, 210, 0.08)');
+      halo.addColorStop(1, 'rgba(150, 180, 210, 0)');
     }
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(cx, cy, R + 8, 0, Math.PI * 2);
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
 
-    function traceGeometry(context) {
+    function traceCrystal(context) {
       context.lineCap = 'round';
       context.lineJoin = 'round';
 
-      // Inner hexagonal crystal ring
-      var hexR = variant === 2 ? 17 : 11;
-      context.beginPath();
-      for (var h = 0; h < 6; h++) {
-        var ha = (h * Math.PI) / 3 - Math.PI / 2;
-        var hx = cx + Math.cos(ha) * hexR;
-        var hy = cy + Math.sin(ha) * hexR;
-        if (h === 0) context.moveTo(hx, hy);
-        else context.lineTo(hx, hy);
-      }
-      context.closePath();
-      context.stroke();
-
-      // 6 radial crystal arms
       for (var i = 0; i < 6; i++) {
         context.save();
         context.translate(cx, cy);
         context.rotate((i * Math.PI) / 3);
 
         context.beginPath();
-        // Main spine
-        context.moveTo(0, -4);
-        context.lineTo(0, -R);
-
         if (variant === 0) {
-          // Stellar dendrite: two crisp 60-degree branch pairs + tiny tip V
-          var b1 = -20;
-          context.moveTo(0, b1);
-          context.lineTo(-14, b1 - 12);
-          context.moveTo(0, b1);
-          context.lineTo(14, b1 - 12);
+          // Minimal crisp 6-arm crystal + one airy 60-deg V-branch
+          context.moveTo(0, 0);
+          context.lineTo(0, -R);
 
-          var b2 = -34;
-          context.moveTo(0, b2);
-          context.lineTo(-10, b2 - 9);
-          context.moveTo(0, b2);
-          context.lineTo(10, b2 - 9);
-
-          // Tiny sub-twigs on outer pair
-          context.moveTo(-7, b1 - 6);
-          context.lineTo(-12, b1 - 4);
-          context.moveTo(7, b1 - 6);
-          context.lineTo(12, b1 - 4);
+          context.moveTo(0, -31);
+          context.lineTo(-14, -43);
+          context.moveTo(0, -31);
+          context.lineTo(14, -43);
         } else if (variant === 1) {
-          // Fern-branch crystal: three graceful cascading chevrons
-          var levels = [
-            { y: -16, dx: 11, dy: 9 },
-            { y: -28, dx: 14, dy: 11 },
-            { y: -40, dx: 7.5, dy: 6.5 }
-          ];
-          for (var l = 0; l < levels.length; l++) {
-            var lv = levels[l];
-            context.moveTo(0, lv.y);
-            context.lineTo(-lv.dx, lv.y - lv.dy);
-            context.moveTo(0, lv.y);
-            context.lineTo(lv.dx, lv.y - lv.dy);
-          }
-        } else {
-          // Hexagonal star plate: diamond shoulder facets + upper bevels
-          context.moveTo(0, -17);
-          context.lineTo(-11, -26);
-          context.lineTo(0, -34);
-          context.lineTo(11, -26);
-          context.closePath();
+          // Nordic 6+6 alternating slender star (ultra clean at petite scale)
+          context.moveTo(0, 0);
+          context.lineTo(0, -R);
 
+          // Tiny delicate tip chevron
           context.moveTo(0, -37);
-          context.lineTo(-8, -44);
+          context.lineTo(-9, -45);
           context.moveTo(0, -37);
-          context.lineTo(8, -44);
+          context.lineTo(9, -45);
+
+          // Short secondary ray rotated 30 deg
+          var sa = Math.PI / 6;
+          context.moveTo(0, 0);
+          context.lineTo(Math.sin(sa) * 26, -Math.cos(sa) * 26);
+        } else {
+          // Airy 6-arm frost needle with two open, finely spaced V-barbs
+          context.moveTo(0, 0);
+          context.lineTo(0, -R);
+
+          context.moveTo(0, -23);
+          context.lineTo(-12, -32);
+          context.moveTo(0, -23);
+          context.lineTo(12, -32);
+
+          context.moveTo(0, -38);
+          context.lineTo(-8, -45);
+          context.moveTo(0, -38);
+          context.lineTo(8, -45);
         }
         context.stroke();
-
-        // Crisp crystalline facet dot at arm tip
-        context.beginPath();
-        context.arc(0, -R, 2.3, 0, Math.PI * 2);
-        context.fill();
-
         context.restore();
       }
-
-      // Delicate crystalline center point
-      context.beginPath();
-      context.arc(cx, cy, 3.2, 0, Math.PI * 2);
-      context.fill();
     }
 
-    // Pass 1: Cool glacier-slate outer rim (gives unmistakable clarity on misty light bg)
-    ctx.strokeStyle = dark ? 'rgba(130, 185, 240, 0.50)' : 'rgba(66, 102, 138, 0.56)';
-    ctx.fillStyle = dark ? 'rgba(130, 185, 240, 0.50)' : 'rgba(66, 102, 138, 0.52)';
-    ctx.lineWidth = dark ? 5.0 : 5.4;
-    traceGeometry(ctx);
+    // Pass 1: Delicate cool glacier-slate edge (thin, crisp — never muddy)
+    ctx.strokeStyle = dark ? 'rgba(145, 198, 245, 0.42)' : 'rgba(98, 134, 170, 0.50)';
+    ctx.lineWidth = dark ? 3.2 : 3.4;
+    traceCrystal(ctx);
 
-    // Pass 2: Frosted pure ice-white inner crystal core
-    ctx.strokeStyle = dark ? 'rgba(235, 246, 255, 0.96)' : 'rgba(255, 255, 255, 0.98)';
-    ctx.fillStyle = dark ? 'rgba(235, 246, 255, 0.96)' : 'rgba(255, 255, 255, 0.98)';
-    ctx.lineWidth = dark ? 2.4 : 2.6;
-    traceGeometry(ctx);
+    // Pass 2: Crisp pure ice-white needle core
+    ctx.strokeStyle = dark ? 'rgba(238, 247, 255, 0.96)' : 'rgba(255, 255, 255, 0.96)';
+    ctx.lineWidth = dark ? 1.6 : 1.7;
+    traceCrystal(ctx);
 
     return c;
   }
@@ -393,23 +389,46 @@
       snowLight: [
         makeSnowflakeSprite(0, false),
         makeSnowflakeSprite(1, false),
-        makeSnowflakeSprite(2, false)
+        makeSnowflakeSprite(2, false),
+        makeSnowflakeSprite(3, false)
       ],
       snowDark: [
         makeSnowflakeSprite(0, true),
         makeSnowflakeSprite(1, true),
-        makeSnowflakeSprite(2, true)
+        makeSnowflakeSprite(2, true),
+        makeSnowflakeSprite(3, true)
       ],
       petals: [makePetalSprite(0), makePetalSprite(1)],
       leaves: [makeAutumnLeafSprite(0), makeAutumnLeafSprite(1)]
     };
+
+    function isZhBlog() {
+      return document.documentElement.getAttribute('data-blog-lang') === 'zh';
+    }
 
     function updateToggleLabel() {
       if (!toggleBtn) return;
       toggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
 
       var dark = isDarkTheme();
+      var zh = isZhBlog();
       var modeName;
+      if (zh) {
+        if (dark) {
+          modeName = season === 'winter' ? '星雪特效' : '星夜特效';
+        } else if (season === 'winter') {
+          modeName = '冬雪特效';
+        } else if (season === 'spring') {
+          modeName = '春樱特效';
+        } else if (season === 'autumn') {
+          modeName = '秋叶特效';
+        } else {
+          modeName = '夏光特效';
+        }
+        toggleBtn.textContent = modeName + '：' + (enabled ? '开' : '关');
+        return;
+      }
+
       if (dark) {
         modeName = season === 'winter' ? 'Stars & Snow' : 'Night Stars';
       } else if (season === 'winter') {
@@ -440,25 +459,29 @@
       var dark = isDarkTheme();
       var depth = Math.random(); // 0 = distant/small, 1 = near/larger
       var x = Math.random() * width;
-      var y = randomY ? Math.random() * height : -28 - Math.random() * 60;
+      var y = randomY ? Math.random() * height : -24 - Math.random() * 50;
 
       if (season === 'winter') {
-        // Varied crystalline size (11px..25px) so 6-fold branches are clearly visible
-        var size = 11 + depth * 14;
+        // Mix of ~35% tiny distant frost sparkles (4.5..7px) and ~65% petite 6-arm crystals (7.5..13px)
+        var isMicro = Math.random() < 0.35;
+        var variant = isMicro ? 3 : Math.floor(Math.random() * 3);
+        var size = isMicro ? (4.5 + depth * 2.5) : (7.5 + depth * 5.5);
         return {
           kind: 'snow',
-          variant: Math.floor(Math.random() * 3),
+          variant: variant,
           x: x,
           y: y,
           size: size,
-          vy: 14 + depth * 22,
-          vx: -4 + Math.random() * 10,
-          swayAmp: 12 + depth * 22,
-          swayFreq: 0.35 + Math.random() * 0.45,
+          vy: isMicro ? (11 + depth * 12) : (14 + depth * 16),
+          vx: -3 + Math.random() * 8,
+          swayAmp: 10 + depth * 18,
+          swayFreq: 0.32 + Math.random() * 0.42,
           phase: Math.random() * Math.PI * 2,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.42,
-          alpha: dark ? (0.36 + depth * 0.44) : (0.50 + depth * 0.42)
+          rotSpeed: (Math.random() - 0.5) * 0.36,
+          alpha: dark
+            ? (isMicro ? (0.30 + depth * 0.30) : (0.38 + depth * 0.38))
+            : (isMicro ? (0.42 + depth * 0.28) : (0.44 + depth * 0.36))
         };
       }
 
@@ -469,17 +492,17 @@
           variant: Math.floor(Math.random() * 2),
           x: x,
           y: y,
-          size: isAutumn ? (16 + depth * 14) : (15 + depth * 12),
-          vy: isAutumn ? (18 + depth * 22) : (16 + depth * 20),
-          vx: 8 + Math.random() * 14,
-          swayAmp: 20 + depth * 26,
-          swayFreq: 0.45 + Math.random() * 0.55,
+          size: isAutumn ? (11 + depth * 7.5) : (10 + depth * 6.5),
+          vy: isAutumn ? (16 + depth * 18) : (14 + depth * 16),
+          vx: 7 + Math.random() * 12,
+          swayAmp: 16 + depth * 22,
+          swayFreq: 0.42 + Math.random() * 0.50,
           phase: Math.random() * Math.PI * 2,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.75,
+          rotSpeed: (Math.random() - 0.5) * 0.70,
           pitch: Math.random() * Math.PI * 2,
-          pitchSpeed: 0.9 + Math.random() * 1.1,
-          alpha: 0.54 + depth * 0.34
+          pitchSpeed: 0.85 + Math.random() * 1.0,
+          alpha: 0.50 + depth * 0.32
         };
       }
 
@@ -705,6 +728,10 @@
 
     window.addEventListener('themechange', function () {
       syncState();
+    });
+
+    window.addEventListener('bloglangchange', function () {
+      updateToggleLabel();
     });
 
     var resizeTimer = null;
